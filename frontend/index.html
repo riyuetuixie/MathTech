@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MathTutor Agent - 初中数学个性化辅导系统</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --primary: #4f46e5;
+            --primary-light: #818cf8;
+            --bg: #f8fafc;
+            --card: #ffffff;
+            --text: #1e293b;
+            --text-light: #64748b;
+            --border: #e2e8f0;
+            --success: #10b981;
+            --error: #ef4444;
+            --warning: #f59e0b;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+        .container { max-width: 900px; margin: 0 auto; padding: 20px; }
+
+        /* Header */
+        .header {
+            text-align: center;
+            padding: 30px 0 20px;
+            border-bottom: 2px solid var(--border);
+            margin-bottom: 24px;
+        }
+        .header h1 {
+            font-size: 28px;
+            color: var(--primary);
+            margin-bottom: 8px;
+        }
+        .header p { color: var(--text-light); font-size: 14px; }
+
+        /* Student Info */
+        .student-bar {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+            padding: 12px 16px;
+            background: var(--card);
+            border-radius: 12px;
+            border: 1px solid var(--border);
+        }
+        .student-bar label { font-weight: 500; font-size: 14px; white-space: nowrap; }
+        .student-bar input {
+            flex: 1;
+            padding: 8px 12px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 14px;
+            outline: none;
+        }
+        .student-bar input:focus { border-color: var(--primary); }
+
+        /* Tabs */
+        .tabs {
+            display: flex;
+            gap: 4px;
+            margin-bottom: 20px;
+            background: var(--card);
+            padding: 4px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+        }
+        .tab {
+            flex: 1;
+            padding: 10px;
+            text-align: center;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text-light);
+            transition: all 0.2s;
+            border: none;
+            background: none;
+        }
+        .tab:hover { background: #f1f5f9; }
+        .tab.active { background: var(--primary); color: white; }
+
+        /* Chat Area */
+        .chat-area {
+            background: var(--card);
+            border-radius: 16px;
+            border: 1px solid var(--border);
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+        .chat-messages {
+            height: 420px;
+            overflow-y: auto;
+            padding: 20px;
+        }
+        .message {
+            margin-bottom: 16px;
+            display: flex;
+            gap: 10px;
+        }
+        .message.user { flex-direction: row-reverse; }
+        .avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            flex-shrink: 0;
+        }
+        .message.bot .avatar { background: #ede9fe; }
+        .message.user .avatar { background: #dbeafe; }
+        .bubble {
+            max-width: 75%;
+            padding: 12px 16px;
+            border-radius: 16px;
+            font-size: 14px;
+            line-height: 1.7;
+            white-space: pre-wrap;
+        }
+        .message.bot .bubble { background: #f1f5f9; border-bottom-left-radius: 4px; }
+        .message.user .bubble { background: var(--primary); color: white; border-bottom-right-radius: 4px; }
+        .message.system .bubble {
+            background: #fef3c7;
+            color: #92400e;
+            max-width: 90%;
+            margin: 0 auto;
+            text-align: center;
+            font-size: 13px;
+        }
+
+        /* Input Area */
+        .input-area {
+            display: flex;
+            gap: 8px;
+            padding: 16px 20px;
+            border-top: 1px solid var(--border);
+            background: #fafbfc;
+        }
+        .input-area textarea {
+            flex: 1;
+            padding: 10px 14px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            font-size: 14px;
+            resize: none;
+            outline: none;
+            font-family: inherit;
+            min-height: 44px;
+            max-height: 120px;
+        }
+        .input-area textarea:focus { border-color: var(--primary); }
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            white-space: nowrap;
+        }
+        .btn-primary { background: var(--primary); color: white; }
+        .btn-primary:hover { background: #4338ca; }
+        .btn-primary:disabled { background: #a5b4fc; cursor: not-allowed; }
+        .btn-secondary { background: #f1f5f9; color: var(--text); }
+        .btn-secondary:hover { background: #e2e8f0; }
+        .btn-success { background: var(--success); color: white; }
+        .btn-success:hover { background: #059669; }
+
+        /* Action Buttons */
+        .action-bar {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        /* Report */
+        .report-panel {
+            display: none;
+            background: var(--card);
+            border-radius: 16px;
+            border: 1px solid var(--border);
+            padding: 24px;
+        }
+        .report-panel.active { display: block; }
+        .report-panel h3 { margin-bottom: 16px; color: var(--primary); }
+        .stat-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+        .stat-card {
+            padding: 16px;
+            background: #f8fafc;
+            border-radius: 12px;
+            text-align: center;
+        }
+        .stat-card .value { font-size: 28px; font-weight: 700; color: var(--primary); }
+        .stat-card .label { font-size: 12px; color: var(--text-light); margin-top: 4px; }
+        .weak-points { margin-top: 16px; }
+        .weak-point {
+            display: inline-block;
+            padding: 4px 12px;
+            background: #fef2f2;
+            color: var(--error);
+            border-radius: 20px;
+            font-size: 13px;
+            margin: 4px;
+        }
+        .kp-table { width: 100%; border-collapse: collapse; margin-top: 16px; }
+        .kp-table th, .kp-table td {
+            padding: 8px 12px;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+            font-size: 13px;
+        }
+        .kp-table th { color: var(--text-light); font-weight: 500; }
+        .accuracy-bar {
+            height: 6px;
+            background: #e2e8f0;
+            border-radius: 3px;
+            overflow: hidden;
+            margin-top: 4px;
+        }
+        .accuracy-fill { height: 100%; border-radius: 3px; transition: width 0.3s; }
+
+        /* Knowledge Graph */
+        .graph-panel {
+            display: none;
+            background: var(--card);
+            border-radius: 16px;
+            border: 1px solid var(--border);
+            padding: 24px;
+        }
+        .graph-panel.active { display: block; }
+        .category-section { margin-bottom: 20px; }
+        .category-title {
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 8px;
+            font-size: 15px;
+        }
+        .kp-list { display: flex; flex-wrap: wrap; gap: 6px; }
+        .kp-tag {
+            padding: 4px 12px;
+            background: #ede9fe;
+            color: var(--primary);
+            border-radius: 20px;
+            font-size: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .kp-tag:hover { background: var(--primary); color: white; }
+        .kp-detail {
+            margin-top: 16px;
+            padding: 16px;
+            background: #f8fafc;
+            border-radius: 12px;
+            display: none;
+        }
+        .kp-detail.active { display: block; }
+        .kp-detail h4 { color: var(--primary); margin-bottom: 8px; }
+
+        /* Loading */
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 20px;
+            color: var(--text-light);
+        }
+        .loading.active { display: block; }
+        .spinner {
+            width: 32px;
+            height: 32px;
+            border: 3px solid var(--border);
+            border-top-color: var(--primary);
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            margin: 0 auto 8px;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        /* Responsive */
+        @media (max-width: 640px) {
+            .container { padding: 12px; }
+            .header h1 { font-size: 22px; }
+            .chat-messages { height: 350px; }
+            .stat-grid { grid-template-columns: 1fr 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>MathTutor Agent</h1>
+            <p>初中数学个性化辅导系统 | 苏格拉底式引导教学</p>
+        </div>
+
+        <div class="student-bar">
+            <label>学生ID:</label>
+            <input type="text" id="studentId" placeholder="输入你的学号（留空自动生成）" />
+        </div>
+
+        <div class="tabs">
+            <button class="tab active" onclick="switchTab('chat')">对话辅导</button>
+            <button class="tab" onclick="switchTab('report')">学习报告</button>
+            <button class="tab" onclick="switchTab('graph')">知识图谱</button>
+        </div>
+
+        <!-- Chat Panel -->
+        <div id="chatPanel">
+            <div class="chat-area">
+                <div class="chat-messages" id="chatMessages">
+                    <div class="message bot">
+                        <div class="avatar">AI</div>
+                        <div class="bubble">你好！我是你的数学辅导老师。请输入你遇到的数学题目，我会一步步引导你解题，而不是直接告诉你答案哦！</div>
+                    </div>
+                </div>
+                <div class="loading" id="loading">
+                    <div class="spinner"></div>
+                    <div>AI 正在思考...</div>
+                </div>
+                <div class="input-area">
+                    <textarea id="userInput" placeholder="输入数学题目或你的回答..." rows="1" onkeydown="handleKeydown(event)"></textarea>
+                    <button class="btn btn-primary" id="sendBtn" onclick="sendMessage()">发送</button>
+                </div>
+            </div>
+            <div class="action-bar">
+                <button class="btn btn-secondary" onclick="requestHint()">请求提示</button>
+                <button class="btn btn-success" onclick="submitAnswer()">提交答案</button>
+                <button class="btn btn-secondary" onclick="clearChat()">清空对话</button>
+            </div>
+        </div>
+
+        <!-- Report Panel -->
+        <div class="report-panel" id="reportPanel">
+            <h3>学习报告</h3>
+            <div class="stat-grid" id="statGrid">
+                <div class="stat-card">
+                    <div class="value" id="totalQuestions">0</div>
+                    <div class="label">做题总数</div>
+                </div>
+                <div class="stat-card">
+                    <div class="value" id="correctCount">0</div>
+                    <div class="label">正确数</div>
+                </div>
+                <div class="stat-card">
+                    <div class="value" id="accuracy">0%</div>
+                    <div class="label">正确率</div>
+                </div>
+                <div class="stat-card">
+                    <div class="value" id="totalErrors">0</div>
+                    <div class="label">错题数</div>
+                </div>
+            </div>
+            <div class="weak-points" id="weakPoints">
+                <h4 style="margin-bottom:8px;">薄弱知识点</h4>
+                <div id="weakPointTags">暂无数据</div>
+            </div>
+            <div id="kpStatsSection">
+                <h4 style="margin:16px 0 8px;">知识点正确率</h4>
+                <table class="kp-table" id="kpTable">
+                    <thead>
+                        <tr><th>知识点</th><th>做题数</th><th>正确数</th><th>正确率</th></tr>
+                    </thead>
+                    <tbody id="kpTableBody"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Knowledge Graph Panel -->
+        <div class="graph-panel" id="graphPanel">
+            <h3>初中数学知识图谱</h3>
+            <div id="graphContent"></div>
+            <div class="kp-detail" id="kpDetail">
+                <h4 id="kpDetailTitle"></h4>
+                <p id="kpDetailDesc"></p>
+                <p id="kpDetailPrereqs"></p>
+                <p id="kpDetailDependents"></p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE = '/api';
+        let currentParsedInfo = {};
+        let currentStep = 0;
+        let currentHints = [];
+        let currentQuestion = '';
+        let isWaiting = false;
+
+        // Tab switching
+        function switchTab(tab) {
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.report-panel, .graph-panel').forEach(p => p.classList.remove('active'));
+            document.getElementById('chatPanel').style.display = 'none';
+
+            event.target.classList.add('active');
+            if (tab === 'chat') {
+                document.getElementById('chatPanel').style.display = 'block';
+            } else if (tab === 'report') {
+                document.getElementById('reportPanel').classList.add('active');
+                loadReport();
+            } else if (tab === 'graph') {
+                document.getElementById('graphPanel').classList.add('active');
+                loadKnowledgeGraph();
+            }
+        }
+
+        // Add message to chat
+        function addMessage(role, text) {
+            const messages = document.getElementById('chatMessages');
+            const div = document.createElement('div');
+            div.className = `message ${role}`;
+            const avatar = document.createElement('div');
+            avatar.className = 'avatar';
+            avatar.textContent = role === 'user' ? 'ME' : 'AI';
+            const bubble = document.createElement('div');
+            bubble.className = 'bubble';
+            bubble.textContent = text;
+            div.appendChild(avatar);
+            div.appendChild(bubble);
+            messages.appendChild(div);
+            messages.scrollTop = messages.scrollHeight;
+        }
+
+        // Send message
+        async function sendMessage() {
+            const input = document.getElementById('userInput');
+            const text = input.value.trim();
+            if (!text || isWaiting) return;
+
+            const studentId = document.getElementById('studentId').value || 'default';
+            input.value = '';
+            addMessage('user', text);
+            setLoading(true);
+
+            try {
+                // If no current question, treat as new question
+                if (!currentQuestion) {
+                    const response = await fetch(`${API_BASE}/tutor/ask`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ student_id: studentId, question: text })
+                    });
+                    const data = await response.json();
+
+                    if (response.ok) {
+                        currentParsedInfo = data.parsed_info;
+                        currentQuestion = text;
+                        currentStep = 1;
+                        currentHints = [];
+                        document.getElementById('studentId').value = data.student_id;
+                        addMessage('bot', data.response);
+                    } else {
+                        addMessage('bot', '抱歉，处理题目时出错了，请重试。');
+                    }
+                } else {
+                    // Continue conversation - request hint with student input
+                    const response = await fetch(`${API_BASE}/tutor/hint`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            student_id: studentId,
+                            question: currentQuestion,
+                            parsed_info: currentParsedInfo,
+                            current_step: currentStep,
+                            hints_given: currentHints,
+                            student_input: text,
+                        })
+                    });
+                    const data = await response.json();
+
+                    if (response.ok) {
+                        currentStep = data.current_step;
+                        currentHints = data.hints_given;
+                        addMessage('bot', data.hint);
+                    } else {
+                        addMessage('bot', '抱歉，获取提示时出错了。');
+                    }
+                }
+            } catch (error) {
+                addMessage('bot', '网络错误，请检查后端服务是否启动。');
+            }
+            setLoading(false);
+        }
+
+        // Request hint
+        async function requestHint() {
+            if (!currentQuestion || isWaiting) {
+                addMessage('bot', '请先输入一道题目！');
+                return;
+            }
+
+            const studentId = document.getElementById('studentId').value || 'default';
+            setLoading(true);
+
+            try {
+                const response = await fetch(`${API_BASE}/tutor/hint`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        student_id: studentId,
+                        question: currentQuestion,
+                        parsed_info: currentParsedInfo,
+                        current_step: currentStep,
+                        hints_given: currentHints,
+                        student_input: '',
+                    })
+                });
+                const data = await response.json();
+
+                if (response.ok) {
+                    currentStep = data.current_step;
+                    currentHints = data.hints_given;
+                    addMessage('bot', data.hint);
+                }
+            } catch (error) {
+                addMessage('bot', '网络错误，请重试。');
+            }
+            setLoading(false);
+        }
+
+        // Submit answer
+        async function submitAnswer() {
+            if (!currentQuestion || isWaiting) {
+                addMessage('bot', '请先输入一道题目！');
+                return;
+            }
+
+            const input = document.getElementById('userInput');
+            const answer = input.value.trim();
+            if (!answer) {
+                addMessage('bot', '请输入你的答案后再提交！');
+                return;
+            }
+
+            const studentId = document.getElementById('studentId').value || 'default';
+            input.value = '';
+            addMessage('user', `我的答案是：${answer}`);
+            setLoading(true);
+
+            try {
+                const response = await fetch(`${API_BASE}/tutor/answer`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        student_id: studentId,
+                        question: currentQuestion,
+                        student_answer: answer,
+                        parsed_info: currentParsedInfo,
+                        current_step: currentStep,
+                        hints_given: currentHints,
+                    })
+                });
+                const data = await response.json();
+
+                if (response.ok) {
+                    addMessage('bot', data.response);
+
+                    // Show recommendations if available
+                    if (data.recommendations) {
+                        const recs = [
+                            ...(data.recommendations.rag_recommendations || []),
+                            ...(data.recommendations.generated_recommendations || [])
+                        ];
+                        if (recs.length > 0) {
+                            let recText = '推荐练习题：\n';
+                            recs.forEach((r, i) => {
+                                recText += `${i + 1}. ${r.question}\n`;
+                            });
+                            addMessage('bot', recText);
+                        }
+                    }
+
+                    // Reset for next question
+                    currentQuestion = '';
+                    currentParsedInfo = {};
+                    currentStep = 0;
+                    currentHints = [];
+                }
+            } catch (error) {
+                addMessage('bot', '网络错误，请重试。');
+            }
+            setLoading(false);
+        }
+
+        // Clear chat
+        function clearChat() {
+            const messages = document.getElementById('chatMessages');
+            messages.innerHTML = `
+                <div class="message bot">
+                    <div class="avatar">AI</div>
+                    <div class="bubble">对话已清空。请输入新的数学题目！</div>
+                </div>
+            `;
+            currentQuestion = '';
+            currentParsedInfo = {};
+            currentStep = 0;
+            currentHints = [];
+        }
+
+        // Loading state
+        function setLoading(show) {
+            isWaiting = show;
+            document.getElementById('loading').classList.toggle('active', show);
+            document.getElementById('sendBtn').disabled = show;
+        }
+
+        // Handle Enter key
+        function handleKeydown(event) {
+            if (event.key === 'Enter' && !event.shiftKey) {
+                event.preventDefault();
+                sendMessage();
+            }
+        }
+
+        // Load report
+        async function loadReport() {
+            const studentId = document.getElementById('studentId').value || 'default';
+            try {
+                const response = await fetch(`${API_BASE}/student/report/${studentId}`);
+                const data = await response.json();
+
+                if (response.ok) {
+                    document.getElementById('totalQuestions').textContent = data.total_questions;
+                    document.getElementById('correctCount').textContent = data.correct_count;
+                    document.getElementById('accuracy').textContent = (data.overall_accuracy * 100).toFixed(1) + '%';
+                    document.getElementById('totalErrors').textContent = data.total_errors;
+
+                    // Weak points
+                    const weakTags = document.getElementById('weakPointTags');
+                    if (data.weak_points.length > 0) {
+                        weakTags.innerHTML = data.weak_points.map(p => `<span class="weak-point">${p}</span>`).join('');
+                    } else {
+                        weakTags.textContent = '暂无薄弱知识点，继续保持！';
+                    }
+
+                    // Knowledge stats table
+                    const tbody = document.getElementById('kpTableBody');
+                    tbody.innerHTML = '';
+                    for (const [kp, stats] of Object.entries(data.knowledge_accuracy)) {
+                        const acc = (stats.accuracy * 100).toFixed(1);
+                        const color = stats.accuracy >= 0.7 ? 'var(--success)' : stats.accuracy >= 0.4 ? 'var(--warning)' : 'var(--error)';
+                        tbody.innerHTML += `
+                            <tr>
+                                <td>${kp}</td>
+                                <td>${stats.total}</td>
+                                <td>${stats.correct}</td>
+                                <td>
+                                    ${acc}%
+                                    <div class="accuracy-bar">
+                                        <div class="accuracy-fill" style="width:${acc}%;background:${color}"></div>
+                                    </div>
+                                </td>
+                            </tr>
+                        `;
+                    }
+                }
+            } catch (error) {
+                console.error('加载报告失败:', error);
+            }
+        }
+
+        // Load knowledge graph
+        async function loadKnowledgeGraph() {
+            try {
+                const response = await fetch(`${API_BASE}/knowledge/categories`);
+                const data = await response.json();
+
+                if (response.ok) {
+                    const content = document.getElementById('graphContent');
+                    content.innerHTML = '';
+                    for (const [category, points] of Object.entries(data)) {
+                        const section = document.createElement('div');
+                        section.className = 'category-section';
+                        section.innerHTML = `
+                            <div class="category-title">${category}</div>
+                            <div class="kp-list">
+                                ${points.map(p => `<span class="kp-tag" onclick="showKpDetail('${p}')">${p}</span>`).join('')}
+                            </div>
+                        `;
+                        content.appendChild(section);
+                    }
+                }
+            } catch (error) {
+                console.error('加载知识图谱失败:', error);
+            }
+        }
+
+        // Show knowledge point detail
+        async function showKpDetail(kp) {
+            try {
+                const response = await fetch(`${API_BASE}/knowledge/prerequisites/${kp}`);
+                const data = await response.json();
+
+                if (response.ok) {
+                    const detail = document.getElementById('kpDetail');
+                    document.getElementById('kpDetailTitle').textContent = data.knowledge_point;
+                    document.getElementById('kpDetailDesc').textContent = '';
+                    document.getElementById('kpDetailPrereqs').textContent =
+                        `前置知识点：${data.direct_prerequisites.length > 0 ? data.direct_prerequisites.join('、') : '无'}`;
+                    document.getElementById('kpDetailDependents').textContent =
+                        `全部前置依赖：${data.all_prerequisites.length > 0 ? data.all_prerequisites.join('、') : '无'}`;
+                    detail.classList.add('active');
+                }
+            } catch (error) {
+                console.error('获取知识点详情失败:', error);
+            }
+        }
+
+        // Auto-resize textarea
+        const textarea = document.getElementById('userInput');
+        textarea.addEventListener('input', function() {
+            this.style.height = 'auto';
+            this.style.height = Math.min(this.scrollHeight, 120) + 'px';
+        });
+    </script>
+</body>
+</html>

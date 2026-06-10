@@ -1,0 +1,99 @@
+2026-06-10 11:15:48,951 INFO log directory: F:\project\agent\MathTech\logs\nacos\.
+2026-06-10 11:15:48,952 INFO create new rpc client: 22a7f330-7b23-4aae-a1bd-1d279e163b8b
+2026-06-10 11:15:48,952 INFO init app conn labels from client config,None
+2026-06-10 11:15:48,952 INFO init app conn labels from env,{}
+2026-06-10 11:15:48,952 INFO final app conn labels: {}
+2026-06-10 11:15:48,952 INFO rpc client init label, labels : {'source': 'sdk', 'module': 'naming'}
+2026-06-10 11:15:48,952 INFO rpc client register server push request: NotifySubscriberRequest handler: NamingPushRequestHandler
+2026-06-10 11:15:48,952 INFO rpc client register connection listener: NamingGrpcRedoService
+2026-06-10 11:15:48,953 ERROR directory not found: C:\Users\Administrator\nacos\cache\naming\
+2026-06-10 11:15:48,953 INFO rpc client register server push request: ConnectResetRequest handler: ConnectResetRequestHandler
+2026-06-10 11:15:48,953 INFO rpc client register server push request: ClientDetectionRequest handler: ClientDetectionRequestHandler
+2026-06-10 11:15:48,953 INFO rpc client start to connect server, server: 192.168.3.41:9848
+2026-06-10 11:15:51,976 ERROR connect to server fail,labels:{'source': 'sdk', 'module': 'naming'},name:22a7f330-7b23-4aae-a1bd-1d279e163b8b,error=Error [-401]: failed to connect nacos server
+2026-06-10 11:15:51,976 WARNING rpc client failed to connect server, error: Error [-401]: failed to connect nacos server,name:22a7f330-7b23-4aae-a1bd-1d279e163b8b,error=Error [-401]: failed to connect nacos server,retry times left:2
+2026-06-10 11:15:51,977 INFO rpc client start to connect server, server: 192.168.3.41:9848
+2026-06-10 11:15:53,969 ERROR 22a7f330-7b23-4aae-a1bd-1d279e163b8b server healthy check fail, currentConnection is None
+2026-06-10 11:15:54,995 ERROR connect to server fail,labels:{'source': 'sdk', 'module': 'naming'},name:22a7f330-7b23-4aae-a1bd-1d279e163b8b,error=Error [-401]: failed to connect nacos server
+2026-06-10 11:15:54,995 WARNING rpc client failed to connect server, error: Error [-401]: failed to connect nacos server,name:22a7f330-7b23-4aae-a1bd-1d279e163b8b,error=Error [-401]: failed to connect nacos server,retry times left:1
+2026-06-10 11:15:54,995 INFO rpc client start to connect server, server: 192.168.3.41:9848
+2026-06-10 11:15:58,012 ERROR connect to server fail,labels:{'source': 'sdk', 'module': 'naming'},name:22a7f330-7b23-4aae-a1bd-1d279e163b8b,error=Error [-401]: failed to connect nacos server
+2026-06-10 11:15:58,012 WARNING rpc client failed to connect server, error: Error [-401]: failed to connect nacos server,name:22a7f330-7b23-4aae-a1bd-1d279e163b8b,error=Error [-401]: failed to connect nacos server,retry times left:0
+2026-06-10 11:15:58,012 WARNING failed to connect to server on startup, switch to async reconnect
+2026-06-10 11:15:58,014 INFO register ephemeral instance service_name:mathtutor-agent, group_name:DEFAULT_GROUP, namespace:public, instance:Instance(instanceId='', ip='192.168.3.41', port=8000, weight=1.0, healthy=True, enabled=True, ephemeral=True, clusterName='DEFAULT', serviceName='', metadata={'version': '1.0.0', 'framework': 'fastapi', 'description': '初中数学个性化辅导系统'})
+2026-06-10 11:15:58,121 ERROR send request fail, request=None, requestId=''}, retryTimes=0, errorMessage=Error [-401]: client not connected,status:RpcClientStatus.UNHEALTHY
+2026-06-10 11:15:58,230 ERROR send request fail, request=None, requestId=''}, retryTimes=1, errorMessage=Error [-401]: client not connected,status:RpcClientStatus.UNHEALTHY
+2026-06-10 11:15:58,339 ERROR send request fail, request=None, requestId=''}, retryTimes=2, errorMessage=Error [-401]: client not connected,status:RpcClientStatus.UNHEALTHY
+2026-06-10 11:15:58,339 ERROR failed to invoke nacos naming server : Error [-401]: client not connected,status:RpcClientStatus.UNHEALTHY
+2026-06-10 11:17:20,210 INFO log directory: F:\project\agent\MathTech\logs\nacos\.
+2026-06-10 11:17:20,210 INFO create new rpc client: 0dc2dc60-5fba-4424-833f-e5ddfb380dfa
+2026-06-10 11:17:20,210 INFO init app conn labels from client config,None
+2026-06-10 11:17:20,210 INFO init app conn labels from env,{}
+2026-06-10 11:17:20,210 INFO final app conn labels: {}
+2026-06-10 11:17:20,210 INFO rpc client init label, labels : {'source': 'sdk', 'module': 'naming'}
+2026-06-10 11:17:20,210 INFO rpc client register server push request: NotifySubscriberRequest handler: NamingPushRequestHandler
+2026-06-10 11:17:20,210 INFO rpc client register connection listener: NamingGrpcRedoService
+2026-06-10 11:17:20,211 ERROR directory not found: C:\Users\Administrator\nacos\cache\naming\
+2026-06-10 11:17:20,211 INFO rpc client register server push request: ConnectResetRequest handler: ConnectResetRequestHandler
+2026-06-10 11:17:20,211 INFO rpc client register server push request: ClientDetectionRequest handler: ClientDetectionRequestHandler
+2026-06-10 11:17:20,211 INFO rpc client start to connect server, server: 192.168.3.41:9848
+2026-06-10 11:17:20,241 INFO connect to server success,labels:{'source': 'sdk', 'module': 'naming'},tenant:,connection_id:1781061440215_192.168.3.41_54868
+2026-06-10 11:17:20,268 INFO receive stream server request, connection_id:1781061440215_192.168.3.41_54868, original info: metadata {
+  type: "SetupAckRequest"
+  clientIp: "192.168.3.41"
+}
+body {
+  value: "{\"headers\":{},\"abilityTable\":{\"agent\":true,\"supportPersistentInstanceByGrpc\":true,\"fuzzyWatch\":true,\"lock\":true,\"agentCardV1\":true,\"mcp\":true},\"module\":\"internal\"}"
+}
+
+2026-06-10 11:17:20,381 INFO rpc client successfully connected to server:192.168.3.41:9848, connection_id:1781061440215_192.168.3.41_54868
+2026-06-10 11:17:20,381 INFO rpc client notify [connected] event to listeners
+2026-06-10 11:17:20,381 INFO register ephemeral instance service_name:mathtutor-agent, group_name:DEFAULT_GROUP, namespace:public, instance:Instance(instanceId='', ip='192.168.3.41', port=8000, weight=1.0, healthy=True, enabled=True, ephemeral=True, clusterName='DEFAULT', serviceName='', metadata={'version': '1.0.0', 'framework': 'fastapi', 'description': '初中数学个性化辅导系统'})
+2026-06-10 11:20:05,732 INFO log directory: F:\project\agent\MathTech\logs\nacos\.
+2026-06-10 11:20:05,732 INFO create new rpc client: 835a12d2-c561-4b4d-8f5e-c62ea5500731
+2026-06-10 11:20:05,732 INFO init app conn labels from client config,None
+2026-06-10 11:20:05,732 INFO init app conn labels from env,{}
+2026-06-10 11:20:05,732 INFO final app conn labels: {}
+2026-06-10 11:20:05,733 INFO rpc client init label, labels : {'source': 'sdk', 'module': 'naming'}
+2026-06-10 11:20:05,733 INFO rpc client register server push request: NotifySubscriberRequest handler: NamingPushRequestHandler
+2026-06-10 11:20:05,733 INFO rpc client register connection listener: NamingGrpcRedoService
+2026-06-10 11:20:05,733 ERROR directory not found: C:\Users\Administrator\nacos\cache\naming\
+2026-06-10 11:20:05,733 INFO rpc client register server push request: ConnectResetRequest handler: ConnectResetRequestHandler
+2026-06-10 11:20:05,733 INFO rpc client register server push request: ClientDetectionRequest handler: ClientDetectionRequestHandler
+2026-06-10 11:20:05,733 INFO rpc client start to connect server, server: 192.168.3.41:9848
+2026-06-10 11:20:05,746 INFO connect to server success,labels:{'source': 'sdk', 'module': 'naming'},tenant:,connection_id:1781061605736_192.168.3.41_63790
+2026-06-10 11:20:05,748 INFO receive stream server request, connection_id:1781061605736_192.168.3.41_63790, original info: metadata {
+  type: "SetupAckRequest"
+  clientIp: "192.168.3.41"
+}
+body {
+  value: "{\"headers\":{},\"abilityTable\":{\"agent\":true,\"supportPersistentInstanceByGrpc\":true,\"fuzzyWatch\":true,\"lock\":true,\"agentCardV1\":true,\"mcp\":true},\"module\":\"internal\"}"
+}
+
+2026-06-10 11:20:05,860 INFO rpc client successfully connected to server:192.168.3.41:9848, connection_id:1781061605736_192.168.3.41_63790
+2026-06-10 11:20:05,860 INFO rpc client notify [connected] event to listeners
+2026-06-10 11:20:05,860 INFO register ephemeral instance service_name:mathtutor-agent, group_name:DEFAULT_GROUP, namespace:public, instance:Instance(instanceId='', ip='192.168.3.41', port=8000, weight=1.0, healthy=True, enabled=True, ephemeral=True, clusterName='DEFAULT', serviceName='', metadata={'version': '1.0.0', 'framework': 'fastapi', 'description': '初中数学个性化辅导系统'})
+2026-06-10 11:22:02,599 INFO log directory: F:\project\agent\MathTech\logs\nacos\.
+2026-06-10 11:22:02,599 INFO create new rpc client: 86d2f593-e787-4c77-8336-363351f9cf98
+2026-06-10 11:22:02,599 INFO init app conn labels from client config,None
+2026-06-10 11:22:02,599 INFO init app conn labels from env,{}
+2026-06-10 11:22:02,599 INFO final app conn labels: {}
+2026-06-10 11:22:02,600 INFO rpc client init label, labels : {'source': 'sdk', 'module': 'naming'}
+2026-06-10 11:22:02,600 INFO rpc client register server push request: NotifySubscriberRequest handler: NamingPushRequestHandler
+2026-06-10 11:22:02,600 INFO rpc client register connection listener: NamingGrpcRedoService
+2026-06-10 11:22:02,600 ERROR directory not found: C:\Users\Administrator\nacos\cache\naming\
+2026-06-10 11:22:02,600 INFO rpc client register server push request: ConnectResetRequest handler: ConnectResetRequestHandler
+2026-06-10 11:22:02,600 INFO rpc client register server push request: ClientDetectionRequest handler: ClientDetectionRequestHandler
+2026-06-10 11:22:02,601 INFO rpc client start to connect server, server: 192.168.3.41:9848
+2026-06-10 11:22:02,611 INFO connect to server success,labels:{'source': 'sdk', 'module': 'naming'},tenant:,connection_id:1781061722603_192.168.3.41_64763
+2026-06-10 11:22:02,613 INFO receive stream server request, connection_id:1781061722603_192.168.3.41_64763, original info: metadata {
+  type: "SetupAckRequest"
+  clientIp: "192.168.3.41"
+}
+body {
+  value: "{\"headers\":{},\"abilityTable\":{\"agent\":true,\"supportPersistentInstanceByGrpc\":true,\"fuzzyWatch\":true,\"lock\":true,\"agentCardV1\":true,\"mcp\":true},\"module\":\"internal\"}"
+}
+
+2026-06-10 11:22:02,725 INFO rpc client successfully connected to server:192.168.3.41:9848, connection_id:1781061722603_192.168.3.41_64763
+2026-06-10 11:22:02,725 INFO rpc client notify [connected] event to listeners
+2026-06-10 11:22:02,725 INFO register ephemeral instance service_name:mathtutor-agent, group_name:DEFAULT_GROUP, namespace:public, instance:Instance(instanceId='', ip='192.168.3.41', port=8000, weight=1.0, healthy=True, enabled=True, ephemeral=True, clusterName='DEFAULT', serviceName='', metadata={'version': '1.0.0', 'framework': 'fastapi', 'description': '初中数学个性化辅导系统'})
