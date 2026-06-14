@@ -10,7 +10,11 @@ import os
 import socket
 import threading
 
-from v2.nacos import NacosNamingService, ClientConfig, RegisterInstanceParam, DeregisterInstanceParam
+try:
+    from v2.nacos import NacosNamingService, ClientConfig, RegisterInstanceParam, DeregisterInstanceParam
+    _NACOS_SDK_AVAILABLE = True
+except ImportError:
+    _NACOS_SDK_AVAILABLE = False
 
 logger = logging.getLogger("mathtutor")
 
@@ -91,6 +95,10 @@ class NacosRegistry:
 
         if not settings.NACOS_ENABLED:
             logger.info("Nacos 注册未启用（NACOS_ENABLED=false）")
+            return
+
+        if not _NACOS_SDK_AVAILABLE:
+            logger.warning("nacos-sdk-python 未安装，跳过 Nacos 注册。安装命令: pip install nacos-sdk-python")
             return
 
         settings_dict = {
